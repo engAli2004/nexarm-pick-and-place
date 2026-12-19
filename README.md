@@ -25,7 +25,7 @@ https://github.com/user-attachments/assets/af337ee2-c5f9-487e-882c-b58bfe5e973d
 
 ## Results
 
-14 autonomous trips on the real arm (28 arrivals, 14 per station):
+14 autonomous trips on the real arm (28 arrivals, 14 per station). Arrival positions are read from the arm's own encoders (1 mm resolution) and compared with the taught point, so these figures describe how consistently the arm returns to its taught stations; an external measurement is still to do (see limitations). The numbers can be recomputed from `data/nexarm_arrivals.csv`.
 
 | Station | Transfers | Mean offset X, Y (mm) | Accuracy AP (mm) | Repeatability RP (mm) | Max. distance from mean (mm) |
 |---|---|---|---|---|---|
@@ -35,7 +35,7 @@ https://github.com/user-attachments/assets/af337ee2-c5f9-487e-882c-b58bfe5e973d
 <p align="center"><img src="docs/images/results.png" width="85%" alt="Measured arrivals relative to the taught point"></p>
 
 - **No drops and no collisions.** Every arrival stayed within 1.6 mm of its group mean.
-- **Constant offset.** The arm always stops 2.6–3.4 mm short of the commanded point, towards the base (gravity sag and servo backlash). Because the stations are **taught with the arm itself**, this offset is already inside the saved poses. That is why teaching beats a camera or ruler measurement for fixed stations.
+- **Constant offset.** The arm always stops 2.6–3.4 mm short of the commanded point, towards the base (gravity sag and servo backlash). Because the stations are **taught with the arm itself**, this offset is already inside the saved poses. This is why teaching the stations with the arm itself suits a fixed cell: the offset is built into the saved poses.
 - **Automatic tests.** All 13 tests of the fault and safety branches pass against the built-in arm simulator.
 
 $$AP=\sqrt{(\bar{x}-x_c)^2+(\bar{y}-y_c)^2}\qquad RP=\bar{l}+3S_l,\quad l_j=\sqrt{(x_j-\bar{x})^2+(y_j-\bar{y})^2}$$
